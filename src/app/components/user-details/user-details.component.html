@@ -1,0 +1,46 @@
+<section class="mb-4" aria-labelledby="user-profile-heading">
+  <h2 id="user-profile-heading" class="h4 mb-3">Datos del usuario</h2>
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-auto">
+          @if (user.image) {
+            <img
+              [src]="user.image"
+              [alt]="'Foto de ' + user.username"
+              class="rounded-circle border"
+              width="96"
+              height="96"
+            />
+          } @else {
+            <div
+              class="rounded-circle bg-secondary-subtle d-flex align-items-center justify-content-center text-secondary"
+              style="width: 96px; height: 96px"
+            >
+              <i class="bi bi-person-fill fs-1" aria-hidden="true"></i>
+            </div>
+          }
+        </div>
+        <div class="col">
+          <p class="mb-1 fw-semibold fs-5">
+            {{ user.firstName }} {{ user.lastName }}
+          </p>
+          <p class="mb-1 text-muted">
+            <i class="bi bi-at" aria-hidden="true"></i>
+            {{ user.username }}
+          </p>
+          <p class="mb-1">
+            <i class="bi bi-envelope me-1 text-primary" aria-hidden="true"></i>
+            {{ user.email }}
+          </p>
+          @if (user.phone) {
+            <p class="mb-0">
+              <i class="bi bi-telephone me-1 text-primary" aria-hidden="true"></i>
+              {{ user.phone }}
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
